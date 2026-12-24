@@ -34,6 +34,6 @@
     "storybook": "9.1.22",
     "typescript": "5.9.3",
     "vite": "7.3.8",
-    "vitest": "3.2.7"
+    "vitest": "4.1.11"
   }
 }
