@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import Chart from "react-google-charts";
 import { PhiloAction } from "../types/PhiloAction";
 import { TimeRange } from "../types/PhiloLogProcessingResult";
@@ -46,14 +46,8 @@ type Props = {
 };
 
 export const Timeline = ({ actions, timeRange }: Props) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [data, setData] = useState<any[]>([]);
-  const [philoNum, setPhiloNum] = useState(0);
-
-  useEffect(() => {
-    setData(convertData(actions));
-    setPhiloNum(countPhilos(actions));
-  }, [actions]);
+  const data = useMemo(() => convertData(actions), [actions]);
+  const philoNum = useMemo(() => countPhilos(actions), [actions]);
 
   return (
     <div id="graph">
