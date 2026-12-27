@@ -3,5 +3,12 @@
   "extends": [
     "config:best-practices"
   ],
-  "minimumReleaseAge": "7 days"
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "typescript-eslint does not support TypeScript 7 yet: https://github.com/typescript-eslint/typescript-eslint/issues/10940",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    }
+  ]
 }
